@@ -1,3 +1,4 @@
+DROP DATABASE IF EXISTS MiniWandB;
 CREATE DATABASE IF NOT EXISTS MiniWandB;
 USE MiniWandB;
 
@@ -5,14 +6,14 @@ CREATE TABLE user (
     userID INT PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE
-)
+);
 
 CREATE TABLE project (
     projectID INT PRIMARY KEY,
     projectOwner INT NOT NULL REFERENCES user(userID),
     project_name VARCHAR(100) NOT NULL,
     project_description TEXT
-)
+);
 
 CREATE TABLE run (
     runID INT PRIMARY KEY,
@@ -23,15 +24,15 @@ CREATE TABLE run (
     projectID INT NOT NULL REFERENCES project(projectID),
     modelID INT NOT NULL REFERENCES model(modelID),
     datasetID INT NOT NULL REFERENCES dataset(datasetID)
-)
+);
 
 CREATE TABLE model (
     modelID INT PRIMARY KEY,
     model_name VARCHAR(100) NOT NULL
-)
+);
 
 CREATE TABLE dataset (
     datasetID INT PRIMARY KEY,
     dataset_name VARCHAR(100) NOT NULL,
     num_rows INT NOT NULL CHECK (num_rows >= 1)
-)
+);

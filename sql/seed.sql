@@ -1,6 +1,6 @@
-USE MiniWandb;
+USE MiniWandB;
 
-INSERT INTO users(userID, user_name, email)
+INSERT INTO user(userID, user_name, email)
 VALUES
     (1, 'Alex Morgan', 'alex@example.com'),
     (2, 'Sarah Chen',	'sarah@example.com'),
@@ -8,7 +8,7 @@ VALUES
 
 INSERT INTO project(projectID, projectOwner, project_name, project_description)
 VALUES
-    (1, 1, 'Image Classification' 'Comparing neural network models on image classification benchmarks.'),
+    (1, 1, 'Image Classification', 'Comparing neural network models on image classification benchmarks.'),
     (2, 1, 'Fine-Grained Classification', 'Evaluating model performance on images with a larger number of classes.'),
     (3, 2, 'Sentiment Analysis', 'Investigating sequence models for sentiment classification.'),
     (4, 3, 'News Classification', 'Comparing sequence models for document classification.');
