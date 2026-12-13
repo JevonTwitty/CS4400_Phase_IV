@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS MiniWandB;
+USE MiniWandB;
+
 CREATE TABLE user (
     userID INT PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL,
