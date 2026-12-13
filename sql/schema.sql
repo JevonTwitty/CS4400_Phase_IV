@@ -14,8 +14,8 @@ CREATE TABLE project (
 CREATE TABLE run (
     runID INT PRIMARY KEY,
     run_name VARCHAR(100) NOT NULL,
-    run_status VARCHAR(20) NOT NULL DEFAULT 'Pending',
-    accuracy DOUBLE,
+    run_status VARCHAR(20) NOT NULL DEFAULT 'Pending' CHECK (run_status IN ('Pending', 'Running', 'Completed', 'Failed')),
+    accuracy FLOAT CHECK (accuracy BETWEEN 0 AND 1),
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP(),
     projectID INT NOT NULL REFERENCES project(projectID),
     modelID INT NOT NULL REFERENCES model(modelID),
@@ -30,5 +30,5 @@ CREATE TABLE model (
 CREATE TABLE dataset (
     datasetID INT PRIMARY KEY,
     dataset_name VARCHAR(100) NOT NULL,
-    num_rows INT NOT NULL
+    num_rows INT NOT NULL CHECK (num_rows >= 1)
 )
