@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS MiniWandB;
 USE MiniWandB;
 
 CREATE TABLE user (
-    userID INT PRIMARY KEY,
+    userID INT PRIMARY KEY AUTO_INCREMENT,
     user_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE
 );
@@ -16,7 +16,7 @@ CREATE TABLE project (
 );
 
 CREATE TABLE run (
-    runID INT PRIMARY KEY,
+    runID INT PRIMARY KEY AUTO_INCREMENT,
     run_name VARCHAR(100) NOT NULL,
     run_status VARCHAR(20) NOT NULL DEFAULT 'Pending' CHECK (run_status IN ('Pending', 'Running', 'Completed', 'Failed')),
     accuracy FLOAT CHECK (accuracy BETWEEN 0 AND 1),
