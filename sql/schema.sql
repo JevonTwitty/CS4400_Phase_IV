@@ -10,20 +10,11 @@ CREATE TABLE user (
 
 CREATE TABLE project (
     projectID INT PRIMARY KEY,
-    projectOwner INT NOT NULL REFERENCES user(userID),
+    projectOwner INT NOT NULL,
     project_name VARCHAR(100) NOT NULL,
-    project_description TEXT
-);
+    project_description TEXT,
 
-CREATE TABLE run (
-    runID INT PRIMARY KEY AUTO_INCREMENT,
-    run_name VARCHAR(100) NOT NULL,
-    run_status VARCHAR(20) NOT NULL DEFAULT 'Pending' CHECK (run_status IN ('Pending', 'Running', 'Completed', 'Failed')),
-    accuracy FLOAT CHECK (accuracy BETWEEN 0 AND 1),
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP(),
-    projectID INT NOT NULL REFERENCES project(projectID),
-    modelID INT NOT NULL REFERENCES model(modelID),
-    datasetID INT NOT NULL REFERENCES dataset(datasetID)
+    FOREIGN KEY (projectOwner) REFERENCES user(userID) ON DELETE RESTRICT ON UPDATE RESTRICT
 );
 
 CREATE TABLE model (
@@ -35,4 +26,19 @@ CREATE TABLE dataset (
     datasetID INT PRIMARY KEY,
     dataset_name VARCHAR(100) NOT NULL,
     num_rows INT NOT NULL CHECK (num_rows >= 1)
+);
+
+CREATE TABLE run (
+    runID INT PRIMARY KEY AUTO_INCREMENT,
+    run_name VARCHAR(100) NOT NULL,
+    run_status VARCHAR(20) NOT NULL DEFAULT 'Pending' CHECK (run_status IN ('Pending', 'Running', 'Completed', 'Failed')),
+    accuracy FLOAT CHECK (accuracy BETWEEN 0 AND 1),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP(),
+    projectID INT NOT NULL,
+    modelID INT NOT NULL,
+    datasetID INT NOT NULL,
+
+    FOREIGN KEY (projectID) REFERENCES project(projectID) ON DELETE RESTRICT ON UPDATE RESTRICT,
+    FOREIGN KEY (modelID) REFERENCES model(modelID) ON DELETE RESTRICT ON UPDATE RESTRICT,
+    FOREIGN KEY (datasetID) REFERENCES dataset(datasetID) ON DELETE RESTRICT ON UPDATE RESTRICT
 );

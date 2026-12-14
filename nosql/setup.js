@@ -1,5 +1,5 @@
 db = db.getSiblingDB("MiniWandB");
-
+db.dropDatabase();
 
 db.createCollection("hyperparameters")
 
